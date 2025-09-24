@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Button Click Toggle</title>
+<style>
+  .my-div {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  #my-button {
+    height: 50px;
+    width: 60px;
+    color: red;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 30px;
+    cursor: pointer;
+  }
+  .js-odd {
+    background-color: chocolate;
+  }
+  .js-even {
+    background-color: lawngreen;
+  }
+</style>
+</head>
+<body>
+  <div class="my-div">
+    <button id="my-button" class="js-even" onclick="buttonPressed()"></button>
+  </div>
+
+  <script>
+    let noOfTimeClicked = localStorage.getItem('noOfTimeClicked') ||  0;
+
+    function buttonPressed() {
+    
+      noOfTimeClicked++;
+      localStorage.setItem('noOfTimeClicked', noOfTimeClicked);
+      
+      updateButton();     
+    }
+
+    function updateButton(){
+        let button = document.querySelector('#my-button');
+        if (noOfTimeClicked % 2 === 0) {
+        button.classList.remove('js-odd');
+        button.classList.add('js-even');
+      } else {
+        button.classList.remove('js-even');
+        button.classList.add('js-odd');
+      }
+
+      button.innerText = noOfTimeClicked;
+    }
+    updateButton();
+  </script>
+</body>
+</html>
